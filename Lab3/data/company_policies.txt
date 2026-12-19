@@ -1,0 +1,32 @@
+# Business Travel and Meal Allowance
+Employees travelling on approved company business receive a meal allowance of $150 per day. The allowance covers breakfast, lunch, dinner and non-alcoholic drinks; alcohol is never reimbursed. On the first and last day of a trip the allowance is reduced to $75. Trips must be approved by the line manager at least 10 business days before departure. Flights under 6 hours are booked in economy class; flights of 6 hours or more may be booked in premium economy. Trains are booked in second class unless first class is cheaper. Taxis are reimbursed only when no public transport is available or when travelling between 22:00 and 06:00. Use of a private car is reimbursed at $0.45 per kilometre.
+
+# Accommodation
+Hotel stays on business trips are reimbursed up to $220 per night in standard cities and up to $320 per night in high-cost cities (London, New York, San Francisco, Singapore, Tokyo and Zurich). Bookings must be made through the TravelHub portal. Employees who stay with friends or family instead of a hotel may claim a flat $40 per night.
+
+# Remote Work
+Employees become eligible for remote work after a minimum of 6 months of tenure. The company follows a hybrid schedule: eligible employees work 2 days onsite and 3 days remotely each week. Tuesday is a mandatory onsite day for all teams. Working from another country is limited to 20 working days per calendar year and needs written approval from HR and the line manager.
+
+# Equipment
+The standard issue laptop is an M3 MacBook Pro, refreshed every 3 years. Employees who need Windows for their role may request a Dell XPS 15 instead. Every new joiner also receives one 27-inch monitor, a keyboard and a mouse. Lost or stolen equipment must be reported to the IT Service Desk within 24 hours. Equipment must be returned within 5 business days of the last working day. Employees may buy their old laptop at the end of its 3-year cycle for $200, after the IT Service Desk has erased it. Installing unlicensed software on company equipment is not allowed.
+
+# Home Office Budget
+Employees eligible for remote work receive a one-time home office budget of $500 for a desk, chair or lighting. Receipts must be submitted within 90 days of purchase. Internet costs are supported with $30 per month.
+
+# Annual Leave
+Full-time employees receive 20 days of paid annual leave per calendar year, rising to 25 days after 5 years of service. Up to 5 unused days may be carried over and must be used by 31 March of the following year. Leave requests of more than 3 consecutive days must be submitted in the HR portal at least 2 weeks in advance.
+
+# Sick Leave
+Employees receive 10 days of fully paid sick leave per year. The line manager must be informed before 09:30 on the first day of absence. A medical certificate is required for absences of 3 or more consecutive working days.
+
+# Expense Reimbursement
+Expense claims must be submitted in the ExpenseFlow system within 30 days of the purchase. A receipt is required for every item above $25. Claims up to $1,000 are approved by the line manager; larger claims also need approval from the Finance Director. Approved claims are paid with the next monthly payroll.
+
+# Information Security
+Passwords must be at least 14 characters long and multi-factor authentication is mandatory for all company systems. Customer data must never be stored on personal devices or entered into public AI tools. Suspected phishing emails or security incidents must be reported to security@company.example within 1 hour of discovery.
+
+# Training and Development
+Each employee has a learning budget of $1,200 per calendar year for courses, books and certifications. Conference attendance is limited to 2 events per year and is paid from the same budget. Employees who leave within 12 months of a course costing more than $1,000 must repay 50 percent of its cost.
+
+# Customer Support Operations
+Support tickets are classified by priority. P1 tickets (service down) need a first response within 15 minutes and are escalated to the on-call engineer immediately. P2 tickets need a first response within 2 hours, and P3 tickets within 1 business day. Refunds up to $200 may be granted by a support agent; larger refunds need approval from the Support Team Lead.
