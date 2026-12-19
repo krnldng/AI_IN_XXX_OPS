@@ -1,0 +1,65 @@
+# Self-hosted Langfuse 2: web server + PostgreSQL.
+# All secrets come from .env (create it with: uv run python -m scripts.init_env).
+# Ports are bound to 127.0.0.1, so the stack is not reachable from the network.
+
+name: langfuse-lab4
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: langfuse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts.init_env first}
+      POSTGRES_DB: langfuse
+    ports:
+      # Host port 5433: 5432 is often taken by a local PostgreSQL.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d langfuse"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  langfuse:
+    image: langfuse/langfuse:2.95.11
+    container_name: langfuse-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/langfuse
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?run scripts.init_env first}
+      SALT: ${SALT:?run scripts.init_env first}
+      HOSTNAME: 0.0.0.0
+      # Privacy: no usage statistics may leave the internal network.
+      TELEMETRY_ENABLED: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Sign-up on http://localhost:3000 stays open for the other team members.
+      AUTH_DISABLE_SIGNUP: "false"
+      # Workspace, admin account and API keys, created on the first start.
+      LANGFUSE_INIT_ORG_ID: ddm501
+      LANGFUSE_INIT_ORG_NAME: DDM501
+      LANGFUSE_INIT_PROJECT_ID: ddm501-enterprise-support
+      LANGFUSE_INIT_PROJECT_NAME: DDM501-Enterprise-Support
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?run scripts.init_env first}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?run scripts.init_env first}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_ADMIN_EMAIL:?run scripts.init_env first}
+      LANGFUSE_INIT_USER_NAME: Admin
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_ADMIN_PASSWORD:?run scripts.init_env first}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/public/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  pgdata:

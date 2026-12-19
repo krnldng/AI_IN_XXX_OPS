@@ -1,0 +1,41 @@
+[project]
+name = "langgraph-chatbot-observability"
+version = "0.2.0"
+description = "Multi-agent chatbot with self-hosted Langfuse observability"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "chromadb>=1.5.9",
+    "gradio>=6.34.0",
+    # Langfuse server 2 needs SDK 2, whose LangChain callback needs LangChain 0.3.
+    "langfuse>=2.60.10,<3",
+    "langchain>=0.3.27,<1",
+    "langchain-chroma",
+    "langchain-core>=0.3,<1",
+    "langchain-openai>=0.3,<1",
+    "langchain-text-splitters>=0.3,<1",
+    "langgraph",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# Harmless: LangChain 0.3 stores the parsed object on the OpenAI response.
+filterwarnings = ["ignore:Pydantic serializer warnings"]
+markers = ["live: calls the configured LLM or Langfuse; skipped when not reachable"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "D", "B", "UP"]
+ignore = ["D105", "D107", "D203", "D213", "D413"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D102", "D103"]
