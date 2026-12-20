@@ -1,6 +1,8 @@
-# LLM Observability with Self-Hosted Langfuse
+# Building and Observing a Multi-Agent Enterprise Assistant with LangGraph and Langfuse
 
-DDM501 Lab 4. The multi-agent chatbot from Lab 3 sends a trace of
+## Lab 4: LLM Observability with Self-Hosted Langfuse
+
+DDM501 Lab 4 adds observability. The multi-agent chatbot from Lab 3 sends a trace of
 every chat turn to a Langfuse server that runs on your own machine. Langfuse shows the
 execution path, the tokens and cost, and the 👍/👎 feedback of the users.
 

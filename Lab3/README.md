@@ -1,4 +1,6 @@
-# Multi-Agent Chatbot with LangGraph and Gradio
+# Building and Observing a Multi-Agent Enterprise Assistant with LangGraph and Langfuse
+
+## Lab 3: Multi-Agent Chatbot with LangGraph and Gradio
 
 DDM501 Lab 3: an internal assistant with one chat window and two specialist agents.
 An LLM router reads each message and sends it to the right one:
